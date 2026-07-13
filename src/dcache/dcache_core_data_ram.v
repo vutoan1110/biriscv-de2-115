@@ -57,17 +57,22 @@ reg [31:0] ram_read1_q;
 
 
 // Synchronous write
+// always @ (posedge clk0_i)
+// begin
+//     if (wr0_i[0])
+//         ram[addr0_i][7:0] <= data0_i[7:0];
+//     if (wr0_i[1])
+//         ram[addr0_i][15:8] <= data0_i[15:8];
+//     if (wr0_i[2])
+//         ram[addr0_i][23:16] <= data0_i[23:16];
+//     if (wr0_i[3])
+//         ram[addr0_i][31:24] <= data0_i[31:24];
+
+//     ram_read0_q <= ram[addr0_i];
+// end
+// Port 0: read-only port for Intel Quartus RAM inference
 always @ (posedge clk0_i)
 begin
-    if (wr0_i[0])
-        ram[addr0_i][7:0] <= data0_i[7:0];
-    if (wr0_i[1])
-        ram[addr0_i][15:8] <= data0_i[15:8];
-    if (wr0_i[2])
-        ram[addr0_i][23:16] <= data0_i[23:16];
-    if (wr0_i[3])
-        ram[addr0_i][31:24] <= data0_i[31:24];
-
     ram_read0_q <= ram[addr0_i];
 end
 

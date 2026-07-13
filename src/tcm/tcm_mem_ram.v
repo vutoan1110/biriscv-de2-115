@@ -57,25 +57,9 @@ reg [63:0] ram_read1_q;
 
 
 // Synchronous write
+// Port 0: instruction fetch read-only port for Quartus / Intel FPGA
 always @ (posedge clk0_i)
 begin
-    if (wr0_i[0])
-        ram[addr0_i][7:0] <= data0_i[7:0];
-    if (wr0_i[1])
-        ram[addr0_i][15:8] <= data0_i[15:8];
-    if (wr0_i[2])
-        ram[addr0_i][23:16] <= data0_i[23:16];
-    if (wr0_i[3])
-        ram[addr0_i][31:24] <= data0_i[31:24];
-    if (wr0_i[4])
-        ram[addr0_i][39:32] <= data0_i[39:32];
-    if (wr0_i[5])
-        ram[addr0_i][47:40] <= data0_i[47:40];
-    if (wr0_i[6])
-        ram[addr0_i][55:48] <= data0_i[55:48];
-    if (wr0_i[7])
-        ram[addr0_i][63:56] <= data0_i[63:56];
-
     ram_read0_q <= ram[addr0_i];
 end
 
